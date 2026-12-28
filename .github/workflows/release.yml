@@ -37,7 +37,7 @@ jobs:
           mkdir -p dist
           tar -czf dist/buenzli-backend-erlang-shipment.tar.gz -C backend/build erlang-shipment
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: backend-shipment
           path: dist/buenzli-backend-erlang-shipment.tar.gz
@@ -85,7 +85,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Compress-Archive -Path "apps/tui/target/release/buenzli-tui.exe" -DestinationPath "dist/buenzli-tui-$env:LABEL.zip" -Force
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: tui-${{ matrix.label }}
           path: dist/buenzli-tui-*
@@ -309,7 +309,7 @@ jobs:
 
           Compress-Archive -Path "stage/*" -DestinationPath "dist/buenzli-desktop-$env:LABEL.zip" -Force
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: desktop-${{ matrix.label }}
           path: dist/buenzli-desktop-*
